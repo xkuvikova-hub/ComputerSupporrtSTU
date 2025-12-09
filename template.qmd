@@ -1,0 +1,531 @@
+---
+title: "Task1 - Košický kraj"
+author: "Kuvikova Kristina"
+date: "28/10/2025"
+format:
+  html:
+    embed-resources: true
+editor: source
+---
+
+## Question 1 
+
+Košický kraj
+
+```{r}
+# code for solving task
+#AtomicVolumes
+population <- 801600
+area_size <- 6753.0
+average_altitude <- 280.4
+average_income <- 1250.40
+
+#integer
+number_of_municipalities <- 440
+number_of_districts <- 11
+population <- 801600
+number_of_universities <- 2
+
+#logical
+has_international_airport <- TRUE
+borders_with_other_country <- TRUE
+
+#character
+region_name <- "Kosicky_kraj"
+capital_city <- "Kosice"
+region_type <- "Východoslovenský"
+
+```
+
+## Question 2 title
+
+Vector
+
+```{r}
+# code for solving task
+#numeric
+number_of_municipalities <- 440
+number_of_districts <- 11
+population <- 801600
+number_of_universities <- 2
+area_size <- 6753
+average_altitude <- 400
+average_income <- 1210
+
+#numeric 
+numeric_vector <- c(
+  population,
+  area_size,
+  average_altitude,
+  average_income,
+  number_of_municipalities,
+  number_of_districts,
+  population,
+  number_of_universities
+)
+
+#sequence 
+sequence_vector <- seq(from = 20, to = 100, by = 5)
+
+#logical 
+logical_vector <- sample(c(TRUE, FALSE), size = 10, replace = TRUE)
+```
+
+
+## Question 3 title
+
+Matrix
+
+```{r}
+# code for solving task
+
+# numeric matrix for Košický kraj
+matrix_kosice <- matrix(sample(-50:50, 9, replace = TRUE), 
+                        nrow = 3, 
+                        ncol = 3)
+# row and column names
+rownames(matrix_kosice) <- c("Districts", "Municipalities", "Universities")
+colnames(matrix_kosice) <- c("2023", "2024", "2025")
+
+# logical averages
+row_averages <- rowMeans(matrix_kosice)
+col_averages <- colMeans(matrix_kosice)
+
+```
+
+## Question 4 title
+
+List
+
+```{r}
+# code for solving task
+
+# extra atomic variables specific to Košický kraj
+has_international_airport <- TRUE
+borders_with_other_country <- TRUE
+region_name <- "Košický kraj"
+capital_city <- "Košice"
+region_type <- "administrative region"
+
+#list
+kosice_list <- list(
+
+  # atomic variables
+  population = population,
+  area_size = area_size,
+  average_altitude = average_altitude,
+  average_income = average_income,
+  number_of_municipalities = number_of_municipalities,
+  number_of_districts = number_of_districts,
+  number_of_universities = number_of_universities,
+  has_international_airport = has_international_airport,
+  borders_with_other_country = borders_with_other_country,
+  region_name = region_name,
+  capital_city = capital_city,
+  region_type = region_type,
+
+  # vectors
+  numeric_vector = numeric_vector,
+  sequence_vector = sequence_vector,
+  logical_vector = logical_vector,
+
+  # matrix
+  matrix_kosice = matrix_kosice,
+  row_averages = row_averages,
+  col_averages = col_averages,
+
+  # extra element
+  description = "Košický kraj je východoslovenský región známy kultúrnou rozmanitosťou, bohatou históriou, prírodnými krásami a metropolou Košice."
+)
+
+```
+
+
+## Question 5 title
+
+Factor
+
+```{r}
+# code for solving task
+
+# factor: development level of Košický kraj
+development_level <- factor(
+  c("high", "medium", "medium", "high", "medium", "high"),
+  levels = c("low", "medium", "high")
+)
+```
+
+
+## Question 6 title
+
+Data Frame
+
+```{r}
+# code for solving task
+
+# data frame for Košický kraj
+kosice_df <- data.frame(
+  district_name = c("Košice I", "Košice II", "Košice III", "Košice IV", 
+                    "Trebišov", "Michalovce", "Rožňava", "Spišská Nová Ves"),
+  population = c(75000, 85000, 60000, 70000, 41000, 43000, 30000, 35000),
+  area_km2 = c(18, 20, 25, 22, 1200, 1050, 950, 1100),
+  has_industry = c(TRUE, TRUE, TRUE, TRUE, FALSE, TRUE, FALSE, FALSE)
+)
+
+# rename columns
+colnames(kosice_df) <- c("District", "Population", "Area_km2", "Has_Industry")
+
+# display structure and summary
+str(kosice_df)
+summary(kosice_df)
+
+# add new column derived from others (population density)
+kosice_df$Density <- kosice_df$Population / kosice_df$Area_km2
+
+kosice_df
+
+```
+
+
+
+
+
+
+
+
+## Task 2: Subsetting & Missing Data
+
+### Inicializácia
+```{r}
+# code for solving task
+sequence_vector <- seq(from = 20, to = 100, by = 5)
+logical_vector <- c(TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, TRUE, FALSE, TRUE, FALSE)
+
+kosice_df_sub <- data.frame(
+region = c("Košice I", "Košice II", "Košice III", "Košice IV", "Trebišov"),
+population = c(75000, 85000, 60000, 70000, 41000),
+area_km2 = c(18, 20, 25, 22, 1200),
+is_habitable = c(TRUE, TRUE, TRUE, TRUE, FALSE),
+stringsAsFactors = FALSE
+)
+
+kosice_list_sub <- list(
+description = "Košický kraj - východný kraj Slovenska",
+numbers = sequence_vector,
+matrix3x3 = matrix(sample(-50:50, 9, replace = TRUE), nrow = 3),
+logicals = logical_vector
+)
+```
+
+### 2.1. Querying Vectors
+
+```{r}
+#code for solving task
+# 2.1.1 Sequence vector
+sequence_vector[3]                # 3rd element
+sequence_vector[2:5]              # elements 2 through 5
+sequence_vector[sequence_vector > 20]   # values greater than 20
+
+# 2.1.2 Logical vector
+logical_vector[logical_vector]    # only TRUE values
+which(logical_vector)             # indices of TRUE values
+
+
+### 2.2. Querying Your "Universe" List
+
+# Access description using $ operator
+kosice_list_sub$description
+
+# Access the 3x3 matrix stored in the list using [[ ]]
+kosice_list_sub[["matrix3x3"]]
+
+# Access the second element from the vector element within the list
+kosice_list_sub[["numbers"]][2]
+
+
+### 2.3. Investigating Your Data Frame
+
+# First 3 rows
+head(kosice_df_sub, 3)
+
+# 4th row, 1st column
+kosice_df_sub[4, 1]
+
+# Column with logical values
+kosice_df_sub$is_habitable
+```
+
+### 2.4. Handling "Corrupted" Data (NA)
+```{r}
+# code for solving task
+# Copying data
+df_corrupted <- kosice_df_sub
+
+# Introduce 3 NAs
+df_corrupted[2, 3] <- NA
+df_corrupted[4, 2] <- NA
+df_corrupted[5, 4] <- NA
+
+# Count NA
+sum(is.na(df_corrupted))
+
+# Count NA per column
+colSums(is.na(df_corrupted))
+
+# Mean of population with NA
+mean(df_corrupted$population)
+
+# Mean of population without NA
+mean(df_corrupted$population, na.rm = TRUE)
+
+# Remove rows with NA
+df_clean <- na.omit(df_corrupted)
+df_clean
+
+
+### 2.5. Bonus Challenge: which()
+
+# Highest population
+highest_pop_index <- which.max(kosice_df_sub$population)
+kosice_df_sub[highest_pop_index, ]
+
+# Lowest area
+lowest_area_index <- which.min(kosice_df_sub$area_km2)
+kosice_df_sub[lowest_area_index, ]
+```
+
+## Task 3: Expanding Your Universe
+```{r}
+# code for solving task
+# Data from: custom dataset kosice_df
+```
+
+### 3.1. Loading Libraries
+```{r}
+
+# Install required packages (run only once, or when missing)
+install.packages("dplyr")
+install.packages("readr")
+install.packages("ggplot2")
+
+# Load the libraries
+library(dplyr)
+library(readr)
+library(ggplot2)
+
+### 3.2. Importing the Dataset
+
+# code for solving task
+# Using your existing dataset kosice_df
+
+# First inspection
+glimpse(kosice_df)
+head(kosice_df)
+summary(kosice_df)
+```
+
+## 3.3. dplyr Exploration
+```{r}
+# code for solving task
+# You must ask and answer 5 questions about the dataset.
+
+# Question 1
+# Which 3 districts have the highest population?
+        kosice_df |> 
+          select(District, Population) |> 
+          arrange(desc(Population)) |> 
+          head(3)
+
+
+# Question 2
+# Which districts have an area larger than 500 km2?
+        kosice_df |> 
+          filter(Area_km2 > 500) |> 
+          select(District, Area_km2)
+
+
+# Question 3
+# Average population in districts WITH industry
+        kosice_df |> 
+          filter(Has_Industry == TRUE) |> 
+          summarise(avg_population_industry = mean(Population))
+
+
+# Question 4
+# Create a fake GDP indicator (Population * random value) and show top 5
+        kosice_df |> 
+          mutate(fake_gdp = Population * runif(n(), min = 0.8, max = 1.5)) |> 
+          select(District, fake_gdp) |> 
+          arrange(desc(fake_gdp)) |> 
+          head(5)
+
+
+# Question 5
+# Find all districts with density over 2000 people per km2.
+# We create a 'category' column based on density levels
+
+        kosice_df <- kosice_df |> 
+          mutate(category = ifelse(Density > 2000, "High-density", "Normal-density"))
+        
+        kosice_df |> 
+          filter(category == "High-density") |> 
+          select(District, Population, Area_km2, Density) |> 
+          arrange(desc(Density))
+```
+
+
+### Task 4 — Toolkit for Your Universe
+
+# 4.1 — Greeting Function
+```{r}
+# code for solving task
+        welcome_to_my_universe <- function(your_name, universe_name) {
+          cat("----------------------------------------\n")
+          cat("Welcome to the Analysis Toolkit for:", universe_name, "\n")
+          cat("Report prepared by:", your_name, "\n")
+          cat("----------------------------------------\n\n")
+        }
+        
+        # Call the function
+        welcome_to_my_universe("Kristína Kuviková", "Košický Kraj Dataset")
+```
+        
+# 4.2 — Loading and Inspecting Function
+```{r}
+library(readr)
+library(dplyr)
+```
+
+```{r}
+ # code for solving task
+load_and_inspect <- function(file_path) {
+
+data <- read_csv(file_path)
+
+cat("\n=== Data Loaded Successfully ===\n")
+cat("File:", file_path, "\n\n")
+
+cat("--- Structure (glimpse) ---\n")
+print(glimpse(data))
+
+cat("\n--- First 6 Rows ---\n")
+print(head(data))
+
+return(data)
+}
+
+        # Load worldcities dataset
+my_data <- load_and_inspect("~/Documents/kosice_data.csv")
+```
+    
+
+# 4.3 — Query Function
+```{r}
+# code for solving task
+
+filter_cities_by_population <- function(data, pop_threshold) {
+  result <- data |>
+    filter(population > pop_threshold) |>   # filtrujeme podľa stĺpca "population"
+    select(city, population) |>             # vyberáme len city a population
+    arrange(desc(population))               # zoradíme od najväčšej populácie
+  
+  return(result)
+}
+
+# Call the function
+cities_over_50k <- filter_cities_by_population(my_data, 50000)
+cities_over_50k
+```
+
+# 4.4 — Reporting Function (upravená pre dataset Košice)
+```{r}
+generate_report <- function(data) {
+  
+  avg_population <- mean(data$population, na.rm = TRUE)
+  max_population <- max(data$population, na.rm = TRUE)
+  min_population <- min(data$population, na.rm = TRUE)
+  city_count <- nrow(data)
+  
+  cat("\n=============================\n")
+  cat("      REPORT FOR Košice Dataset\n")
+  cat("=============================\n")
+  cat("Number of Cities:", city_count, "\n")
+  cat("Average Population:", round(avg_population, 2), "\n")
+  cat("Largest City Population:", max_population, "\n")
+  cat("Smallest City Population:", min_population, "\n")
+  cat("=============================\n\n")
+}
+
+# Zavolanie funkcie
+generate_report(my_data)
+```
+
+### TASK 5 — Data Visualization
+```{r}
+# Load graphics library
+library(ggplot2)
+library(dplyr)
+```
+
+# 5.1 — Base R Histogram
+```{r}
+# code for solving task
+hist(
+  my_data$population,
+  main = "Distribution of City Populations in Košice Region",
+  xlab = "Population",
+  col = "lightblue",
+  border = "white"
+)
+```
+
+# 5.2 — ggplot2 Scatter Plot (upravené pre Košice dataset)
+```{r}
+library(ggplot2)
+
+ggplot(my_data, aes(x = city, y = population)) +
+  geom_point(alpha = 0.7, size = 3, color = "steelblue") +
+  labs(
+    title = "Population by District in Košice Region",
+    x = "District",
+    y = "Population"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+
+
+# 5.3 — Boxplot Comparison
+```{r}
+# code for solving task
+ggplot(kosice_df, aes(x = District, y = Population, fill = District)) +
+  geom_boxplot() +
+  labs(
+    title = "Population Distribution Across Košický kraj",
+    x = "District / Municipality",
+    y = "Population"
+  ) +
+  theme_light() +
+  theme(legend.position = "none")
+```
+
+# 5.4 — Facetted Histogram by Continent
+```{r}
+# code for solving task
+ggplot(kosice_df, aes(x = Population)) +
+  geom_histogram(bins = 10, fill = "coral", color = "black") +
+  facet_wrap(~ District) +
+  labs(
+    title = "Population Distribution by District in Košický kraj",
+    x = "Population",
+    y = "Count"
+  )
+```
+
+# 5.5 — Save Plot
+```{r}
+# code for solving task
+ggsave("kosice_population_plot.png", width = 8, height = 6)
+```
+
